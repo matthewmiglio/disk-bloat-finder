@@ -9,7 +9,9 @@ A Windows drive analysis tool that indexes an entire NTFS drive and identifies s
 1. **Python 3.6+**
 2. **Everything** — Install from [voidtools.com](https://www.voidtools.com/)
    - The Everything service must be running in the background
-   - The CLI tool (`es.exe`) must be available at `C:\Program Files\Everything\es.exe`
+3. **ES (Everything Command Line Interface)** — Downloaded separately from [voidtools.com/downloads](https://www.voidtools.com/downloads/)
+   - Download `ES-1.1.0.37.x64.zip` (113 KB)
+   - Extract `es.exe` into `C:\Program Files\Everything\`
 
 No Python packages are required — only the standard library is used.
 

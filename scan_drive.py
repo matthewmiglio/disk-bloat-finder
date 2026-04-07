@@ -63,16 +63,19 @@ def compute_folder_sizes(efu_path, report_file, min_size=0):
         header = next(reader, None)  # skip header
 
         for row in reader:
-            if len(row) < 5:
+            if len(row) < 3:
                 continue
             filepath = row[0]
             try:
                 size = int(row[1]) if row[1] else 0
             except ValueError:
                 size = 0
-            date_mod = row[2]
-            date_created = row[3]
-            attrs = row[4] if len(row) > 4 else ""
+
+            # EFU format: Filename, Size, Date Modified, Attributes
+            # (Date Created is not included in the EFU export)
+            date_mod = row[2] if len(row) > 2 else ""
+            attrs = row[3] if len(row) > 3 else ""
+            date_created = ""
 
             # Attribute 16 (0x10) = FILE_ATTRIBUTE_DIRECTORY
             try:
